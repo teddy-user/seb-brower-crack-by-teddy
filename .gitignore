@@ -1,0 +1,26 @@
+# Ignore everything by default (keep only modded binaries, script, and docs)
+*
+
+!.gitignore
+!README.md
+!CapNhat_Vao_ProgramFiles_Admin.bat
+
+!Application/
+Application/*
+!Application/SafeExamBrowser.exe
+!Application/SafeExamBrowser.Client.exe
+!Application/SafeExamBrowser.Configuration.dll
+!Application/SafeExamBrowser.Monitoring.dll
+!Application/SafeExamBrowser.WindowsApi.dll
+!Application/SafeExamBrowser.UserInterface.Shared.dll
+!Application/SafeExamBrowser.UserInterface.Desktop.dll
+!Application/SafeExamBrowser.UserInterface.Mobile.dll
+!Application/SafeExamBrowser.Browser.dll
+
+!Configuration/
+Configuration/*
+!Configuration/SafeExamBrowser.Configuration.dll
+
+!Service/
+Service/*
+!Service/SafeExamBrowser.Lockdown.dll
