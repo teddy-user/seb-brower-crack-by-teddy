@@ -1,45 +1,58 @@
-# seb crack by teddy
+# seb brower crack by teddy
 
-## Giới thiệu
+<p align="center">
+  <img src="assets/teddy-logo.jpg" width="280" alt="seb brower crack by teddy" />
+</p>
 
-Repository lưu trữ gói tệp nhị phân tùy chỉnh dựa trên **Safe Exam Browser 3.10.3 (x64)** (FileVersion: `3.10.3.960`) cùng script cập nhật tự động vào thư mục cài đặt mặc định trên Windows.
+<p align="center">
+  <strong>Crafted, modified, and engineered with precision by Teddy.</strong>
+</p>
 
-> **LƯU Ý BÃI BỎ TRÁCH NHIỆM & MỤC ĐÍCH HỌC TẬP (DISCLAIMER)**
+---
+
+## Overview
+
+This repository provides a custom-patched binary package built for **Safe Exam Browser 3.10.3 (x64)** (FileVersion `3.10.3.960`), packaged alongside an automated deployment batch script for Windows.
+
+Every modified module in this release has been analyzed, rebuilt, and curated by **Teddy** to streamline deployment onto a standard Safe Exam Browser installation without shipping unnecessary third-party runtime blobs.
+
+> **DISCLAIMER & EDUCATIONAL PURPOSE ONLY**
 >
-> - Dự án này được chia sẻ **chỉ phục vụ mục đích học tập, nghiên cứu kỹ thuật phần mềm (reverse engineering, kiểm thử cơ chế bảo vệ, phân tích ứng dụng .NET/CefSharp)**.
-> - Tác giả và người lưu trữ **không khuyến khích, không ủng hộ và không chịu bất kỳ trách nhiệm nào** đối với việc sử dụng công cụ này để gian lận thi cử, vi phạm nội quy kỳ thi, vi phạm điều khoản sử dụng của bất kỳ tổ chức, trường học hay nền tảng khảo thí nào.
-> - Người sử dụng hoàn toàn tự chịu mọi trách nhiệm pháp lý, học thuật và kỹ thuật (bao gồm rủi ro mất dữ liệu, xung đột hệ thống hoặc bị khóa tài khoản/hủy kết quả thi) khi tải về, cài đặt hoặc thực thi bất kỳ tệp nào trong repository này.
-> - Nếu bạn không đồng ý với các điều khoản trên, vui lòng không tải về hoặc sử dụng.
+> - This project is published **strictly for educational, research, and software security analysis purposes** (such as studying .NET / CefSharp application internals, binary patching, and lockdown architecture).
+> - Neither **Teddy** nor any contributor endorses, encourages, or assumes responsibility for the use of these files to bypass exam integrity rules, violate institutional policies, or breach any terms of service.
+> - By downloading, inspecting, or executing any component of this repository, **you assume full legal, academic, and technical responsibility** for your own actions and any consequences that may follow.
+> - If you do not agree with these terms, do not download or use this software.
 
 ---
 
-## Cấu trúc thư mục
+## Repository Structure
 
-- `Application/` — Các tệp thực thi và thư viện chính của Safe Exam Browser (`SafeExamBrowser.exe`, `SafeExamBrowser.Client.exe`, CefSharp/CEF runtime, các module UI/Monitoring/WindowsApi/Configuration/Browser).
-- `Configuration/` — Công cụ cấu hình (`SEBConfigTool.exe`) và `SafeExamBrowser.Configuration.dll`.
-- `Service/` — Dịch vụ nền (`SafeExamBrowser.Service.exe`) và `SafeExamBrowser.Lockdown.dll`.
-- `Reset/` — Tiện ích khôi phục thiết lập (`SafeExamBrowser.ResetUtility.exe`).
-- `CapNhat_Vao_ProgramFiles_Admin.bat` — Script tự động xin quyền Administrator và ghi đè 11 tệp đã chỉnh sửa vào `C:\Program Files\SafeExamBrowser\`.
+- `Application/` — Patched core executables and libraries (`SafeExamBrowser.exe`, `SafeExamBrowser.Client.exe`, `SafeExamBrowser.Browser.dll`, `SafeExamBrowser.Monitoring.dll`, `SafeExamBrowser.WindowsApi.dll`, `SafeExamBrowser.Configuration.dll`, and UI assemblies).
+- `Configuration/` — Patched `SafeExamBrowser.Configuration.dll` for the configuration module.
+- `Service/` — Patched `SafeExamBrowser.Lockdown.dll` for the background service module.
+- `CapNhat_Vao_ProgramFiles_Admin.bat` — Self-elevating Windows batch script that deploys the 11 patched files directly into `C:\Program Files\SafeExamBrowser\`.
+- `assets/` — Project artwork and branding assets.
 
 ---
 
-## Hướng dẫn sử dụng
+## Usage Instructions
 
-### Yêu cầu trước khi thực hiện
+### Prerequisites
 
-1. Hệ điều hành Windows x64 đã cài đặt **Safe Exam Browser 3.10.3 (x64)** tại đường dẫn mặc định:
+1. **Windows (x64)** with the official **Safe Exam Browser 3.10.3 (x64)** installed at the default path:
    `C:\Program Files\SafeExamBrowser\`
-2. Đóng hoàn toàn các tiến trình Safe Exam Browser đang chạy (bao gồm `SafeExamBrowser.exe`, `SafeExamBrowser.Client.exe` và service nền nếu đang hoạt động).
+2. Make sure all Safe Exam Browser processes and background services (`SafeExamBrowser.exe`, `SafeExamBrowser.Client.exe`, `SafeExamBrowser.Service.exe`) are completely closed before patching.
 
-### Bước 1: Sao lưu thư mục gốc (Khuyến nghị)
+### Step 1: Back Up Your Original Installation (Recommended)
 
-Trước khi ghi đè tệp, sao chép toàn bộ thư mục `C:\Program Files\SafeExamBrowser\` sang một vị trí khác (ví dụ `C:\Backup\SafeExamBrowser\`) để có thể khôi phục về nguyên trạng khi cần.
+Before replacing any binaries, copy the entire `C:\Program Files\SafeExamBrowser\` directory to a safe backup location (for example, `C:\Backup\SafeExamBrowser\`) so you can revert at any time.
 
-### Bước 2: Chạy script cập nhật
+### Step 2: Run the Patch Deployment Script
 
-1. Nhấp đúp vào tệp `CapNhat_Vao_ProgramFiles_Admin.bat` (hoặc chuột phải chọn **Run as administrator**).
-2. Khi hộp thoại UAC hiện lên, chọn **Yes** để cấp quyền Administrator.
-3. Script sẽ tự động sao chép (`copy /Y`) 11 tệp sau từ gói hiện tại vào `C:\Program Files\SafeExamBrowser\`:
+1. Download or clone this repository to your local machine.
+2. Double-click `CapNhat_Vao_ProgramFiles_Admin.bat` (or right-click and select **Run as administrator**).
+3. Approve the Windows UAC prompt by clicking **Yes**.
+4. The script will automatically copy (`copy /Y`) the following 11 patched files into `C:\Program Files\SafeExamBrowser\`:
    - `Application\SafeExamBrowser.exe`
    - `Application\SafeExamBrowser.Client.exe`
    - `Application\SafeExamBrowser.Configuration.dll`
@@ -51,15 +64,16 @@ Trước khi ghi đè tệp, sao chép toàn bộ thư mục `C:\Program Files\S
    - `Application\SafeExamBrowser.Browser.dll`
    - `Configuration\SafeExamBrowser.Configuration.dll`
    - `Service\SafeExamBrowser.Lockdown.dll`
-4. Khi màn hình hiển thị `Da cap nhat toan bo file mod vao C:\Program Files\SafeExamBrowser thanh cong!`, nhấn phím bất kỳ để đóng cửa sổ.
+5. Wait for the confirmation message `Da cap nhat toan bo file mod vao C:\Program Files\SafeExamBrowser thanh cong!`, then press any key to exit.
 
-### Bước 3: Khởi chạy hoặc khôi phục
+### Step 3: Launch or Restore
 
-- **Khởi chạy:** Mở Safe Exam Browser như bình thường từ menu Start hoặc tệp cấu hình `.seb`.
-- **Khôi phục bản gốc:** Copy đè lại thư mục đã sao lưu ở Bước 1 vào `C:\Program Files\SafeExamBrowser\`, hoặc chạy bộ cài gốc của Safe Exam Browser 3.10.3 để sửa chữa (Repair). Nếu gặp kẹt thiết lập hệ thống do SEB gây ra, có thể tham khảo công cụ tại `Reset\SafeExamBrowser.ResetUtility.exe`.
+- **Launch:** Start Safe Exam Browser normally from the Start Menu or by opening a `.seb` configuration file.
+- **Restore Original Files:** Overwrite `C:\Program Files\SafeExamBrowser\` with the backup you created in Step 1, or run the official Safe Exam Browser 3.10.3 installer in **Repair** mode.
 
 ---
 
-## Lưu ý cấu trúc repository
+## Credits
 
-- Repository này chỉ lưu trữ **11 tệp nhị phân mod**, script `CapNhat_Vao_ProgramFiles_Admin.bat` và tài liệu hướng dẫn này (không đính kèm runtime CefSharp/CEF gốc như `libcef.dll`). Vì vậy bạn cần cài đặt sẵn **Safe Exam Browser 3.10.3 (x64)** bản gốc trước khi chạy script cập nhật.
+- **Author / Modder:** Made with dedication by **Teddy**.
+- **Scope Note:** This repository intentionally tracks only the 11 patched modules, deployment script, documentation, and artwork. Original third-party runtime dependencies (such as `libcef.dll`) are excluded to keep the repository lightweight; an existing SEB 3.10.3 installation is required.

@@ -1,9 +1,13 @@
-# Ignore everything by default (keep only modded binaries, script, and docs)
+# Ignore everything by default (keep only modded binaries, script, assets, and docs)
 *
 
 !.gitignore
 !README.md
 !CapNhat_Vao_ProgramFiles_Admin.bat
+
+!assets/
+assets/*
+!assets/teddy-logo.jpg
 
 !Application/
 Application/*
